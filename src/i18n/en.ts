@@ -36,6 +36,7 @@ export const en = {
     hint: "Drag to turn the model"
   },
   trusted: {
+    eyebrow: "Clients",
     heading: "Trusted by",
     visit: "Visit website",
     sectors: {

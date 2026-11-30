@@ -34,6 +34,7 @@ export const de: Translations = {
     hint: "Ziehen, um das Modell zu drehen"
   },
   trusted: {
+    eyebrow: "Kunden",
     heading: "Uns vertrauen",
     visit: "Website besuchen",
     sectors: {
