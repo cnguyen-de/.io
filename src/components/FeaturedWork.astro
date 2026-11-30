@@ -12,11 +12,11 @@ const { lang } = Astro.props;
 const t = translations[lang].work;
 ---
 
-<section id="work" class="py-24 md:py-36">
+<section id="work" class="py-16 md:py-36">
   <div class="wrap">
     <SectionHead n={2} eyebrow={t.eyebrow} heading={t.heading} />
 
-    <div class="cards mt-14 md:mt-20">
+    <div class="cards mt-10 md:mt-20">
       {
         PROJECTS.map((p, i) => {
           const c = p.copy[lang];
@@ -81,7 +81,7 @@ const t = translations[lang].work;
                   <Arrow dir="out" class="arrow" />
                 </h3>
                 <p class="lede mt-3">{c.body}</p>
-                <p class="label mt-6">{c.facts.join(" · ")}</p>
+                <p class="label mt-4 md:mt-6">{c.facts.join(" · ")}</p>
               </div>
             </a>
           );
@@ -94,7 +94,7 @@ const t = translations[lang].work;
 <style>
   .cards {
     display: grid;
-    gap: 1.25rem;
+    gap: 1rem;
   }
   .card {
     display: grid;
@@ -112,7 +112,7 @@ const t = translations[lang].work;
   .figure {
     display: grid;
     place-items: center;
-    min-height: 14rem;
+    min-height: 8.5rem;
     overflow: hidden;
     border-bottom: 1px solid var(--color-line);
     background-color: var(--color-surface);
@@ -127,7 +127,7 @@ const t = translations[lang].work;
     position: relative;
     width: 8rem;
     height: 8rem;
-    transform: rotate(-32deg) skew(18deg, 8deg) scaleY(0.77);
+    transform: scale(var(--sheets-scale, 0.7)) rotate(-32deg) skew(18deg, 8deg) scaleY(0.77);
   }
   .sheets > * {
     position: absolute;
@@ -172,7 +172,7 @@ const t = translations[lang].work;
   }
 
   .copy {
-    padding: 1.75rem clamp(1.5rem, 3vw, 2.5rem) 2rem;
+    padding: 1.25rem 1.25rem 1.5rem;
   }
   h3 {
     font-size: clamp(1.625rem, 2.6vw, 2.25rem);
@@ -198,6 +198,16 @@ const t = translations[lang].work;
   @media (min-width: 768px) {
     .cards {
       grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    .figure {
+      min-height: 14rem;
+    }
+    .sheets {
+      --sheets-scale: 1;
+    }
+    .copy {
+      padding: 1.75rem clamp(1.5rem, 3vw, 2.5rem) 2rem;
     }
     /* The lead project gets the full width: drawing on the left, text on the right. */
     .card:first-child {
