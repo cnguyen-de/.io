@@ -27,6 +27,7 @@ export const en = {
     // One sentence in two parts; the second is emphasised.
     descriptor: "Custom software that scales to",
     descriptorStrong: "hundreds of millions of users.",
+    cta: "Schedule a free intro call",
     secondary: "Our services",
     figure: "Fig. 1 · Frankfurt am Main · view from the south · true to scale",
     figureAlt: "Line drawing of the Frankfurt skyline seen from the south, drawn to scale.",

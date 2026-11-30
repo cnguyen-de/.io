@@ -26,6 +26,7 @@ export const de: Translations = {
     tagline: ["Exzellenz", "Expertise", "Effizienz"],
     descriptor: "Individuelle Software, skalierbar für",
     descriptorStrong: "Hunderte Millionen Nutzer.",
+    cta: "Kostenloses Erstgespräch vereinbaren",
     secondary: "Unsere Leistungen",
     figure: "Abb. 1 · Frankfurt am Main · Ansicht von Süden · maßstabsgetreu",
     figureAlt: "Strichzeichnung der Frankfurter Skyline von Süden, maßstabsgetreu.",

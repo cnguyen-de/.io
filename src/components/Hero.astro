@@ -1,7 +1,6 @@
 ---
-import { EMAIL } from "../data/contact";
+import { BOOKING_URL } from "../data/contact";
 import { translations, type Locale } from "../i18n";
-import { encode } from "../lib/protect";
 import { callouts } from "../three/model";
 import Arrow from "./Arrow.astro";
 import Skyline from "./Skyline.astro";
@@ -99,7 +98,7 @@ const names: Record<string, string> = lang === "en" ? { EZB: "ECB" } : {};
             {h.descriptorStrong}
           </p>
           <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <a href="#contact" data-mail={encode(EMAIL)} class="btn">{t.nav.cta}<Arrow /></a>
+            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" class="btn max-[379px]:px-4 max-[379px]:text-sm">{h.cta}<Arrow dir="out" /></a>
             <a href="#services" class="group inline-flex items-center gap-2 text-[0.9375rem] font-medium">
               <span class="link">{h.secondary}</span>
               <Arrow dir="down" class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
