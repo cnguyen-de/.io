@@ -7,7 +7,7 @@
 - Web development: web applications and online shops end to end (interface, API, database, delivery pipeline). Reference: frontend lead for the Mercedes-Benz online shop.
 - IT consulting: system and software architecture design, reviews of architecture, code and delivery pipelines, and hands-on implementation alongside the client's team.
 - AI, vision & speech: machine-learning, computer-vision and speech features taken into production, including object classification, speech-to-text, text-to-speech and retrieval-augmented generation (RAG). Reference: state-of-the-art AI for thinkcell.
-- AI consulting: how to use frontier AI models effectively, in business and in daily work: use cases, model and tool selection, and applications built on Anthropic, OpenAI and Google Vertex AI models.
+- AI consulting: how to use frontier AI models effectively, in business and in daily work: use cases, model and tool selection, and applications built on Anthropic, OpenAI and Google Vertex AI models, and Model Context Protocol (MCP) servers that connect AI assistants and agents to a company's own systems and data.
 - Working mode: agile delivery, short iterations, working software early.
 
 ## Location and area served

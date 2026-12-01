@@ -100,6 +100,7 @@ export const de: Translations = {
         rows: [
           ["Strategie", "Anwendungsfälle, Modelle, Werkzeuge"],
           ["Entwicklung", "Anwendungen mit Anthropic, OpenAI & Vertex AI"],
+          ["Anbindung", "MCP-Server, die KI mit Ihren Systemen & Daten verbinden"],
           ["Alltag", "Wirkungsvoll mit KI arbeiten, für Teams und Einzelne"]
         ]
       }

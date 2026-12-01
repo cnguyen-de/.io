@@ -103,6 +103,7 @@ export const en = {
         rows: [
           ["Strategy", "Use cases, models, tools"],
           ["Build", "Applications on Anthropic, OpenAI & Vertex AI"],
+          ["Integration", "MCP servers that connect AI to your systems & data"],
           ["Everyday use", "Working effectively with AI, for teams and individuals"]
         ]
       }
