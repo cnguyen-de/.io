@@ -30,44 +30,40 @@ const links = [
   {t.skip}
 </a>
 
-<header class="site-header sticky top-0 z-50" data-header>
+<header class:list={["site-header sticky top-0 z-50", home && "theme-ink"]} data-header>
   <div class="wrap flex h-16 items-center justify-between gap-3 sm:gap-6">
     <a href={HOME[lang]} class="group flex items-center gap-2.5" aria-label="May Solutions">
-      <CatMark class="group-hover:text-redline h-[1.375rem] w-[1.375rem] transition-colors" />
+      <CatMark class="h-[1.375rem] w-[1.375rem] transition-colors" />
       <span class="text-[1.0625rem] font-semibold tracking-[-0.03em] whitespace-nowrap">May Solutions</span>
     </a>
 
     <nav class="hidden items-center gap-8 lg:flex" aria-label="Main">
-      {
-        home &&
-          links.map(([href, label]) => (
-            <a href={base + href} class="nav-link text-sm">
-              {label}
-            </a>
-          ))
-      }
+      {home &&
+        links.map(([href, label]) => (
+          <a href={base + href} class="nav-link text-sm">
+            {label}
+          </a>
+        ))}
     </nav>
 
     <div class="flex items-center gap-3 min-[360px]:gap-4 sm:gap-5">
-      {
-        home && (
-          <a
-            href={HOME[other(lang)]}
-            hreflang={other(lang)}
-            lang={other(lang)}
-            data-locale={other(lang)}
-            aria-label={t.switchLabel}
-            class="lang label">
-            <span aria-hidden="true" class="text-ink max-[359px]:hidden">
-              {lang.toUpperCase()}
-            </span>
-            <span aria-hidden="true" class="max-[359px]:hidden">
-              /
-            </span>
-            <span class="lang__to">{t.switchTo}</span>
-          </a>
-        )
-      }
+      {home && (
+        <a
+          href={HOME[other(lang)]}
+          hreflang={other(lang)}
+          lang={other(lang)}
+          data-locale={other(lang)}
+          aria-label={t.switchLabel}
+          class="lang label">
+          <span aria-hidden="true" class="text-ink max-[359px]:hidden">
+            {lang.toUpperCase()}
+          </span>
+          <span aria-hidden="true" class="max-[359px]:hidden">
+            /
+          </span>
+          <span class="lang__to">{t.switchTo}</span>
+        </a>
+      )}
       <a href={home ? "#contact" : `${HOME[lang]}#contact`} data-mail={encode(EMAIL)} class="btn btn--sm">
         <span class="sm:hidden">{t.ctaShort}</span>
         <span class="hidden sm:inline">{t.cta}</span>
@@ -83,15 +79,29 @@ const links = [
   const sync = () => header?.toggleAttribute("data-scrolled", window.scrollY > 8);
   sync();
   window.addEventListener("scroll", sync, { passive: true });
+
+  // Over a dark section the header is dark too: whatever crosses its middle decides.
+  const under = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries)
+        if (e.isIntersecting) header?.classList.toggle("theme-ink", e.target.classList.contains("theme-ink"));
+    },
+    { rootMargin: "-32px 0px -100% 0px" }
+  );
+  document.querySelectorAll("main section, #contact").forEach((s) => under.observe(s));
 </script>
 
 <style>
   .site-header {
-    background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+    background: color-mix(in srgb, var(--color-surface) 96%, transparent);
+    color: var(--color-ink);
     backdrop-filter: blur(14px) saturate(1.4);
     -webkit-backdrop-filter: blur(14px) saturate(1.4);
     border-bottom: 1px solid transparent;
-    transition: border-color 0.3s;
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      border-color 0.3s;
   }
   .site-header[data-scrolled] {
     border-bottom-color: var(--color-line);

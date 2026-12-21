@@ -11,7 +11,7 @@ const t = translations[Astro.props.lang].services;
 
 <section id="services" class="theme-ink py-24 md:py-36">
   <div class="wrap">
-    <SectionHead n={3} eyebrow={t.eyebrow} heading={t.heading} body={t.method} />
+    <SectionHead heading={t.heading} body={t.method} />
 
     <div class="mt-14 md:mt-20">
       {
@@ -66,8 +66,8 @@ const t = translations[Astro.props.lang].services;
   }
   .service__n {
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
     color: var(--color-redline);
   }
   .service__head h3 {
@@ -97,9 +97,9 @@ const t = translations[Astro.props.lang].services;
   }
   .service__spec dt {
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     line-height: 1.4;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-muted);
   }

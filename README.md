@@ -1,7 +1,7 @@
 # may-solutions.io
 
 The website of May Solutions, Frankfurt am Main. A static [Astro](https://astro.build) site in two
-languages (`/` English, `/de/` German), drawn like an engineering sheet: paper, ink and one red pen.
+languages (`/` English, `/de/` German), drawn like an engineering sheet: paper, ink and one teal pen, opening over Frankfurt at night.
 
 ```sh
 pnpm install
@@ -12,7 +12,7 @@ pnpm build    # type check + static build into dist/
 ## The city model
 
 The home page carries a true-to-scale 3D model of Frankfurt's high-rises, drawn with three.js in
-the same ink-on-paper style as the rest of the page. There is one model, shown as the three classic
+the same style as the rest of the page: at night in the hero and the footer, on paper in between. There is one model, shown as the three classic
 projections of a building:
 
 | Figure | Where            | Projection                                                              |
@@ -37,6 +37,9 @@ src/three/
   shaders.ts  the drawing style: paper tones, constant-width strokes, flat shadows
   engine.ts   stages, camera poses, scrolling, input, labels, scale read-out
 ```
+
+In the hero, windows switch on and off on their own slow schedule, and more of them light up as the
+page scrolls (`uLit` in `engine.ts`).
 
 ### Data
 

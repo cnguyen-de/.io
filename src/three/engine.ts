@@ -68,9 +68,9 @@ const FRAME = 1000 / 60;
 /** The two sheets: ink on paper by day, paper on ink at night (same values as global.css). */
 const SHEET = {
   paper: {
-    surface: 0xf7f7f3,
-    ink: 0x0d0f14,
-    red: 0x3096dc,
+    surface: 0xf6f8f7,
+    ink: 0x07171f,
+    red: 0x0b7d78,
     top: 0xffffff,
     lit: 0xfbfbf8,
     shade: 0xdedfda,
@@ -80,18 +80,22 @@ const SHEET = {
     bands: 0.075
   },
   ink: {
-    surface: 0x0d0f14,
-    ink: 0xf7f7f3,
-    red: 0x7cc6f4,
-    top: 0x1a1e27,
-    lit: 0x161a22,
-    shade: 0x10131a,
+    surface: 0x07171f,
+    ink: 0xdcebec,
+    red: 0x45d9cd,
+    top: 0x1b3743,
+    lit: 0x132b36,
+    shade: 0x0c1f29,
     shadow: 0,
     water: 0.05,
     park: 0.03,
     bands: 0.05
   }
 };
+
+/** Lit windows and obstruction lights. */
+const GLOW = 0xffcb74;
+const BEACON = 0xff5a4a;
 
 /** Stroke widths in CSS pixels, by line class. */
 const WIDTHS: Record<keyof typeof LINE, number> = {
@@ -319,6 +323,9 @@ export class Engine {
       uMpp: { value: 1 },
       uBias: { value: 0 },
       uTime: { value: 0 },
+      uLit: { value: 0 },
+      uGlow: { value: rgb(GLOW) },
+      uBeacon: { value: rgb(BEACON) },
       uSurface: { value: new Vector3() },
       uInk: { value: new Vector3() },
       uRed: { value: new Vector3() },
@@ -635,7 +642,8 @@ export class Engine {
 
   private style(stage: Stage, el: number, flat: number) {
     const u = this.uniforms;
-    const night = stage.view === "elevation";
+    const night = stage.view !== "plan";
+    const elevation = stage.view === "elevation";
     const sheet = night ? SHEET.ink : SHEET.paper;
     u.uSurface.value.copy(rgb(sheet.surface));
     u.uInk.value.copy(rgb(sheet.ink));
@@ -651,11 +659,15 @@ export class Engine {
     u.uPlan.value = flat;
     u.uSoft.value = stage.view === "axo" ? 260 : 420;
     // At night the far towers sink into the dark; depth runs from the camera into the sheet.
-    u.uFog.value.set(0.36, 0.465, night ? 0.62 : 0);
+    u.uFog.value.set(0.36, 0.465, elevation ? 0.62 : 0);
+    // Lights come on over the first seconds, and more of them the further the hero has scrolled.
+    const dusk = smoothstep(0.6, 4.5, stage.age);
+    const far = elevation ? 0.25 : clamp((this.pose?.mpp ?? 1) - 0.8, 0, 1.6) / 1.6;
+    u.uLit.value = elevation ? 0.45 : dusk * lerp(0.5, 0.9, far);
     this.renderer.setClearColor(sheet.surface, 1);
 
     // Seen (almost) edge-on, the base map would collapse into a smear: it only shows from above.
-    const lift = night ? smoothstep(3, 16, el) * 0.7 : 1;
+    const lift = elevation ? smoothstep(3, 16, el) * 0.7 : 1;
     const ink = rgb(sheet.ink);
     const red = rgb(sheet.red);
     const set = (cls: number, colour: Vector3, strength: number) =>
@@ -665,9 +677,10 @@ export class Engine {
     // visible circle, so they fade out as the plan lies flat.
     set(LINE.minor, ink, 0.17 * lift * (stage.view === "plan" ? 1 - flat : 1));
     set(LINE.rail, ink, 0.25 * lift);
-    set(LINE.major, ink, 0.38 * lift);
+    // In the hero the main roads carry the city's light.
+    set(LINE.major, stage.view === "axo" ? rgb(GLOW) : ink, stage.view === "axo" ? 0.5 * dusk : 0.38 * lift);
     set(LINE.shore, ink, 0.34 * lift);
-    set(LINE.edge, ink, night ? 0.8 : 1);
+    set(LINE.edge, ink, elevation ? 0.8 : night ? 0.62 : 1);
     set(LINE.leader, red, stage.view === "axo" ? 1 : 0);
     set(LINE.planInk, ink, stage.view === "plan" ? flat : 0);
   }

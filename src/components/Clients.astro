@@ -11,9 +11,9 @@ interface Props {
 const t = translations[Astro.props.lang].trusted;
 ---
 
-<section id="clients" class="clients theme-ink py-16 md:py-24">
+<section id="clients" class="clients py-16 md:py-24">
   <div class="wrap">
-    <SectionHead n={1} eyebrow={t.eyebrow} heading={t.heading} />
+    <SectionHead heading={t.heading} />
 
     <!-- The names are the headline: one row each, the whole row is the link. -->
     <ol class="mt-10 md:mt-12">
@@ -72,14 +72,14 @@ const t = translations[Astro.props.lang].trusted;
   .row__n,
   .row__sector {
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-muted);
     transition: color 0.35s;
   }
   .row__name {
-    font-size: clamp(1.5rem, 3.4vw, 2.75rem);
+    font-size: clamp(1.75rem, 4.4vw, 4rem);
     line-height: 1;
     font-weight: 540;
     letter-spacing: -0.045em;

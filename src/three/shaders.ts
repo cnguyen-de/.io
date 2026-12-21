@@ -85,6 +85,9 @@ export const faceFragment = /* glsl */ `
   uniform float uHover;
   uniform float uHoverAmt;
   uniform float uMpp;
+  uniform float uTime;
+  uniform float uLit;
+  uniform vec3 uGlow;
   varying vec3 vNormal;
   varying vec3 vWorld;
   varying vec4 vInfo;
@@ -113,14 +116,17 @@ export const faceFragment = /* glsl */ `
     // At night some windows are lit.
     if (uNight > 0.0 && vInfo.w >= 0.0) {
       // Windows are grouped into larger panes when the drawing gets too small for single ones.
-      float group = max(1.0, ceil(uMpp / 1.25));
+      float group = max(1.0, ceil(uMpp / 0.62));
       vec2 cell = vec2(vInfo.w / 6.5, vHeight / 3.75) / group;
       vec2 fc = fwidth(cell);
       vec2 f = fract(cell);
-      vec2 pane = smoothstep(vec2(0.18, 0.22), vec2(0.18, 0.22) + fc, f) * (1.0 - smoothstep(vec2(0.82, 0.78) - fc, vec2(0.82, 0.78), f));
-      float on = step(0.84, hash(floor(cell) + vInfo.z * 3.7));
-      float small = 1.0 - smoothstep(0.35, 0.8, max(fc.x, fc.y));
-      tone = mix(tone, uInk, uNight * wall * on * pane.x * pane.y * small * 0.62);
+      vec2 pane = smoothstep(vec2(0.12, 0.16), vec2(0.12, 0.16) + fc, f) * (1.0 - smoothstep(vec2(0.88, 0.84) - fc, vec2(0.88, 0.84), f));
+      // Somebody is always coming in or going home: each window keeps its own slow hours.
+      vec2 id = floor(cell) + vInfo.z * 3.7;
+      float hours = 0.5 + 0.5 * sin(uTime * (0.1 + 0.25 * hash(id + 9.1)) + 40.0 * hash(id + 4.3));
+      float on = smoothstep(0.0, 0.05, uLit - hash(id) * 0.8 - hours * 0.2);
+      float small = 1.0 - smoothstep(0.55, 1.1, max(fc.x, fc.y));
+      tone = mix(tone, uGlow * (0.72 + 0.28 * hash(id + 2.7)), uNight * wall * on * pane.x * pane.y * small * 0.94);
     }
 
     tone = mix(tone, uRed, 0.2 * uHoverAmt * (1.0 - step(0.5, abs(vInfo.z - uHover))));
@@ -296,7 +302,7 @@ export const lightVertex = /* glsl */ `
 `;
 
 export const lightFragment = /* glsl */ `
-  uniform vec3 uRed;
+  uniform vec3 uBeacon;
   varying float vGlow;
 
   void main() {
@@ -305,7 +311,7 @@ export const lightFragment = /* glsl */ `
     float halo = pow(max(0.0, 1.0 - d), 2.4) * 0.55;
     float a = (core + halo) * vGlow;
     if (a < 0.004) discard;
-    gl_FragColor = vec4(uRed, a);
+    gl_FragColor = vec4(uBeacon, a);
   }
 `;
 
