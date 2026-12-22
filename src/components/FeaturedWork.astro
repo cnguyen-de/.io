@@ -29,7 +29,7 @@ const t = translations[lang].work;
             data-reveal
             style={`--i:${i}`}>
             {/* A stack of drawing sheets on the paper grid; the top sheet sketches the product. */}
-            <div class="figure theme-ink" aria-hidden="true">
+            <div class="figure ink-at-night" aria-hidden="true">
               <div class="sheets">
                 <i />
                 <i />
@@ -90,6 +90,14 @@ const t = translations[lang].work;
 </section>
 
 <style>
+  .figure {
+    --figure-sheet: var(--color-surface);
+    --figure-fill: var(--color-redline);
+  }
+  :global(.night) .figure {
+    --figure-sheet: #132b36;
+    --figure-fill: #ffcb74;
+  }
   .cards {
     display: grid;
     gap: 1rem;
@@ -156,15 +164,15 @@ const t = translations[lang].work;
   }
   svg .sheet,
   i {
-    background: #132b36;
-    fill: #132b36;
+    background: var(--figure-sheet);
+    fill: var(--figure-sheet);
   }
   svg .pen {
     stroke: var(--color-redline);
   }
   svg .fill {
-    fill: #ffcb74;
-    stroke: #ffcb74;
+    fill: var(--figure-fill);
+    stroke: var(--figure-fill);
   }
   svg .done {
     stroke: var(--color-muted);

@@ -26,7 +26,12 @@ const ogImage = `${siteUrl}/og-image.png`;
 // Where WebGL is on hand and motion is welcome, the city model takes over from the static drawings.
 const detectModel = `try{if(window.WebGL2RenderingContext&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("gl")}catch(e){}`;
 
-const forwardGerman = `try{var l=localStorage.getItem("locale")||((navigator.language||"").toLowerCase().indexOf("de")===0?"de":"en");if(l==="de")location.replace("${HOME.de}"+location.hash)}catch(e){}`;
+const forwardGerman = `try{var l=localStorage.getItem("locale")||((navigator.language||"").toLowerCase().indexOf("de")===0?"de":"en");if(l==="de")location.replace("${HOME.de}"+location.search+location.hash)}catch(e){}`;
+
+// Day or night over Frankfurt, by the visitor's own clock: night is 19:00 to 7:00 (html.night, see
+// global.css). Runs before first paint and again while the page stays open. ?city=day or ?city=night
+// shows either one at any hour.
+const detectNight = `(function(){var d=document,forced=(location.search.match(/[?&]city=(day|night)\\b/)||[])[1];function set(){var h=new Date().getHours(),night=forced?forced==="night":h<7||h>=19;d.documentElement.classList.toggle("night",night);d.querySelector('meta[name="theme-color"]').content=night?"#07171f":"#f6f8f7"}set();setInterval(set,60000);d.addEventListener("visibilitychange",set)})()`;
 ---
 
 <!doctype html>
@@ -35,7 +40,7 @@ const forwardGerman = `try{var l=localStorage.getItem("locale")||((navigator.lan
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#07171f" />
+    <meta name="theme-color" content="#f6f8f7" />
 
     <!-- Marks the document as scripted (enables scroll reveals) before first paint. -->
     <script is:inline>
@@ -43,6 +48,7 @@ const forwardGerman = `try{var l=localStorage.getItem("locale")||((navigator.lan
     </script>
     {/* Pages with the 3D model: the static drawings step aside before first paint (html.gl). */}
     {model && <script is:inline set:html={detectModel} />}
+    {model && <script is:inline set:html={detectNight} />}
     {/* First visit in a German browser, or German chosen earlier: continue on the German page. */}
     {translated && lang === "en" && <script is:inline set:html={forwardGerman} />}
 

@@ -5,8 +5,8 @@
 /*
  * The site is drawn like an engineering sheet: paper-white stock, ink linework and a single
  * teal pen ("redline") for dimensions and annotations. Sections that carry `.theme-ink`
- * flip paper and ink. The page opens at
- * night and closes at night, with the day in between.
+ * flip paper and ink. `.ink-at-night` and `.ink-by-day` do so only while it is night or day where
+ * the visitor is (html.night, set in Layout.astro); without scripts it is day.
  */
 @theme {
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
@@ -52,7 +52,9 @@
   }
 }
 
-.theme-ink {
+.theme-ink,
+.night .ink-at-night,
+html:not(.night) .ink-by-day {
   --color-surface: #07171f;
   --color-ink: #f6f8f7;
   --color-muted: #a3b8bf;

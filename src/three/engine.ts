@@ -642,8 +642,10 @@ export class Engine {
 
   private style(stage: Stage, el: number, flat: number) {
     const u = this.uniforms;
-    const night = stage.view !== "plan";
     const elevation = stage.view === "elevation";
+    // The hero follows the visitor's clock (html.night); the plan is always day, the elevation night.
+    const lights = stage.view === "axo" && document.documentElement.classList.contains("night");
+    const night = elevation || lights;
     const sheet = night ? SHEET.ink : SHEET.paper;
     u.uSurface.value.copy(rgb(sheet.surface));
     u.uInk.value.copy(rgb(sheet.ink));
@@ -677,8 +679,8 @@ export class Engine {
     // visible circle, so they fade out as the plan lies flat.
     set(LINE.minor, ink, 0.17 * lift * (stage.view === "plan" ? 1 - flat : 1));
     set(LINE.rail, ink, 0.25 * lift);
-    // In the hero the main roads carry the city's light.
-    set(LINE.major, stage.view === "axo" ? rgb(GLOW) : ink, stage.view === "axo" ? 0.5 * dusk : 0.38 * lift);
+    // In the hero at night the main roads carry the city's light.
+    set(LINE.major, lights ? rgb(GLOW) : ink, lights ? 0.5 * dusk : 0.38 * lift);
     set(LINE.shore, ink, 0.34 * lift);
     set(LINE.edge, ink, elevation ? 0.8 : night ? 0.62 : 1);
     set(LINE.leader, red, stage.view === "axo" ? 1 : 0);
