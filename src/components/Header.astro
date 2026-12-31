@@ -2,7 +2,6 @@
 import { EMAIL } from "../data/contact";
 import { HOME, other, translations, type Locale } from "../i18n";
 import { encode } from "../lib/protect";
-import Arrow from "./Arrow.astro";
 import CatMark from "./CatMark.astro";
 
 interface Props {
@@ -64,10 +63,9 @@ const links = [
           <span class="lang__to">{t.switchTo}</span>
         </a>
       )}
-      <a href={home ? "#contact" : `${HOME[lang]}#contact`} data-mail={encode(EMAIL)} class="btn btn--sm">
+      <a href={home ? "#contact" : `${HOME[lang]}#contact`} data-mail={encode(EMAIL)} class="btn btn--sm btn--quiet">
         <span class="sm:hidden">{t.ctaShort}</span>
         <span class="hidden sm:inline">{t.cta}</span>
-        <Arrow class="max-[359px]:hidden" />
       </a>
     </div>
   </div>

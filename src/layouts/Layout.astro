@@ -42,10 +42,6 @@ const detectNight = `(function(){var d=document,forced=(location.search.match(/[
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#f6f8f7" />
 
-    <!-- Marks the document as scripted (enables scroll reveals) before first paint. -->
-    <script is:inline>
-      document.documentElement.classList.add("js");
-    </script>
     {/* Pages with the 3D model: the static drawings step aside before first paint (html.gl). */}
     {model && <script is:inline set:html={detectModel} />}
     {model && <script is:inline set:html={detectNight} />}
@@ -123,20 +119,6 @@ const detectNight = `(function(){var d=document,forced=(location.search.match(/[
       for (const type of ["pointerdown", "pointermove", "touchstart", "keydown", "focusin", "scroll", "click"]) {
         window.addEventListener(type, unlock, { once: true, passive: true, capture: true });
       }
-
-      // Scroll reveal: mark elements as they enter the viewport (styles live in global.css).
-      const items = document.querySelectorAll("[data-reveal]");
-      const observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            entry.target.classList.add("is-in");
-            observer.unobserve(entry.target);
-          }
-        },
-        { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
-      );
-      items.forEach((el) => observer.observe(el));
 
       // Remember an explicit language choice, so the root page stops guessing from the browser.
       document.querySelectorAll<HTMLAnchorElement>("a[data-locale]").forEach((a) =>

@@ -1,5 +1,5 @@
 ---
-import { EMAIL } from "../data/contact";
+import { BOOKING_URL, EMAIL } from "../data/contact";
 import { HOME, other, translations, type Locale } from "../i18n";
 import { encode } from "../lib/protect";
 import Arrow from "./Arrow.astro";
@@ -16,10 +16,16 @@ const t = translations[lang];
 
 <section id="contact" class="theme-ink pt-24 md:pt-36">
   <div class="wrap">
-    <h2 class="contact__heading" data-reveal style="--i:1">{t.contact.heading}</h2>
-    <p class="lede mt-6 max-w-[28rem]" data-reveal style="--i:2">{t.contact.body}</p>
+    <h2 class="contact__heading">{t.contact.heading}</h2>
+    <a
+      href={BOOKING_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn mt-10 max-[379px]:px-4 max-[379px]:text-sm max-[379px]:whitespace-normal">
+      {t.hero.cta}<Arrow dir="out" />
+    </a>
 
-    <div class="mt-14 md:mt-20" data-reveal style="--i:3">
+    <div class="mt-14 md:mt-20">
       <a href="#contact" data-mail={encode(EMAIL)} class="mail group">
         <span class="mail__text"><Protected value={EMAIL} /></span>
         <Arrow dir="out" class="mail__arrow" />
@@ -35,9 +41,7 @@ const t = translations[lang];
     <div class="night__sky" data-stage-canvas role="img" aria-label={t.contact.figureAlt}></div>
     <figcaption class="wrap flex items-center justify-between gap-6 pt-3">
       <span class="label">
-        {t.contact.figure.split(" · ")[0]}<span class="max-sm:hidden">
-          · {t.contact.figure.split(" · ").slice(1).join(" · ")}</span
-        >
+        {t.contact.figure.split(": ")[0]}<span class="max-sm:hidden">: {t.contact.figure.split(": ")[1]}</span>
       </span>
       <span class="night__scale label" aria-hidden="true">
         <span data-scale-ratio>1 : 5 000</span>
@@ -57,7 +61,7 @@ const t = translations[lang];
           <CatMark class="h-5 w-5" />
           <span class="font-semibold tracking-[-0.03em] whitespace-nowrap">May Solutions</span>
         </span>
-        <span class="label">© {new Date().getFullYear()} · Frankfurt am Main</span>
+        <span class="label">© {new Date().getFullYear()}, Frankfurt am Main</span>
       </div>
       <nav class="label flex flex-wrap items-center gap-x-7 gap-y-3" aria-label="Footer">
         <a href="/impressum" class="foot-link">{t.footer.imprint}</a>
@@ -69,7 +73,7 @@ const t = translations[lang];
           class="foot-link">
           {other(lang) === "de" ? "Deutsch" : "English"}
         </a>
-        <a href="#top" class="foot-link">{t.footer.top} ↑</a>
+        <a href="#top" class="foot-link">{t.footer.top}</a>
       </nav>
     </div>
     <p class="label pb-8 opacity-70">

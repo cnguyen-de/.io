@@ -10,7 +10,7 @@ interface Project {
     {
       kind: string;
       body: string;
-      /** Key facts, run together in one line under the text. */
+      /** Key facts, listed after `kind` under the text. */
       facts: string[];
     }
   >;

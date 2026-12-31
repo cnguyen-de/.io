@@ -136,7 +136,13 @@ html:not(.night) .ink-by-day {
   .btn--sm {
     height: 2.25rem;
     padding-inline: 1rem;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
+  }
+  /* Outlined, for actions next to the one filled button of a view. */
+  .btn--quiet {
+    border: 1px solid color-mix(in srgb, var(--color-ink) 35%, transparent);
+    background: transparent;
+    color: var(--color-ink);
   }
 
   /* Text link with a hairline that redraws itself on hover. */
@@ -153,25 +159,6 @@ html:not(.night) .ink-by-day {
 /* Junk that <Protected /> weaves into contact details to mislead scrapers; never shown, read or copied. */
 .decoy {
   display: none !important;
-}
-
-/*
- * Scroll reveal. Content is visible by default; only once the inline head script has confirmed
- * JavaScript (html.js) do elements wait for the observer in Layout.astro to mark them `.is-in`.
- */
-@media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal] {
-    opacity: 0;
-    transform: translate3d(0, 1.25rem, 0);
-    transition:
-      opacity 0.9s var(--ease-out-expo),
-      transform 0.9s var(--ease-out-expo);
-    transition-delay: calc(var(--i, 0) * 70ms);
-  }
-  .js [data-reveal].is-in {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 /*

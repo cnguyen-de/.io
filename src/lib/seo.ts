@@ -4,7 +4,7 @@
  * location is stated at city level, never as a street address,
  * and there is no email: see src/lib/protect.ts.
  */
-import { STACK } from "../data/stack";
+import { TECHNOLOGIES } from "../data/stack";
 import { HOME, translations, type Locale } from "../i18n";
 import { RIEDBERG } from "./geo";
 
@@ -22,7 +22,8 @@ export function structuredData(lang: Locale) {
     { "@type": "AdministrativeArea", name: "Frankfurt Rhein-Main" },
     { "@type": "State", name: "Hessen" },
     { "@type": "Country", name: de ? "Deutschland" : "Germany" },
-    { "@type": "Continent", name: de ? "Europa" : "Europe" }
+    { "@type": "Continent", name: de ? "Europa" : "Europe" },
+    { "@type": "Place", name: de ? "Weltweit" : "Worldwide" }
   ];
 
   const services = t.services.items.map((s) => ({
@@ -59,7 +60,7 @@ export function structuredData(lang: Locale) {
     geo: { "@type": "GeoCoordinates", latitude: RIEDBERG.lat, longitude: RIEDBERG.lon },
     areaServed,
     knowsLanguage: ["de", "en"],
-    knowsAbout: [...t.services.items.map((s) => s.title), ...STACK.flatMap((g) => g.items.map(([, name]) => name))],
+    knowsAbout: [...t.services.items.map((s) => s.title), ...TECHNOLOGIES],
     founder: { "@type": "Person", name: "Minh Chi Nguyen" },
     priceRange: "$$",
     hasOfferCatalog: {

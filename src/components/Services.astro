@@ -15,20 +15,17 @@ const t = translations[Astro.props.lang].services;
 
     <div class="mt-14 md:mt-20">
       {
-        t.items.map((s, i) => (
+        t.items.map((s) => (
           <article class="service">
-            <header class="service__head" data-reveal>
-              <span class="service__n">{String(i + 1).padStart(2, "0")}</span>
-              <h3 class="label">{s.title}</h3>
-            </header>
+            <h3 class="service__title">{s.title}</h3>
 
-            <div class="service__main" data-reveal style="--i:1">
-              {/* The label names the category; the claim says what the client gets. */}
+            <div class="service__main">
+              {/* The title names the service; the claim says what the client gets. */}
               <p class="service__claim">{s.claim}</p>
               <p class="lede mt-5 max-w-[34rem]">{s.body}</p>
             </div>
 
-            <dl class="service__spec" data-reveal style="--i:2">
+            <dl class="service__spec">
               {s.rows.map(([label, detail]) => (
                 <div>
                   <dt>{label}</dt>
@@ -52,6 +49,7 @@ const t = translations[Astro.props.lang].services;
 <style>
   .service {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.75rem;
     padding-block: 2.5rem;
     border-top: 1px solid var(--color-line);
@@ -59,19 +57,11 @@ const t = translations[Astro.props.lang].services;
   .service:last-child {
     padding-bottom: 0;
   }
-  .service__head {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-  }
-  .service__n {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    color: var(--color-redline);
-  }
-  .service__head h3 {
-    color: var(--color-ink);
+  .service__title {
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    font-weight: 500;
+    letter-spacing: -0.01em;
   }
   .service__claim {
     max-width: 22ch;
@@ -89,7 +79,7 @@ const t = translations[Astro.props.lang].services;
   }
   .service__spec > div {
     display: grid;
-    grid-template-columns: 8.5rem 1fr;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
     align-items: baseline;
     gap: 1rem;
     padding-block: 0.75rem;
@@ -108,6 +98,12 @@ const t = translations[Astro.props.lang].services;
     line-height: 1.4;
     text-wrap: balance;
   }
+  /* Long German compounds are wider than this column on the smallest phones. */
+  @media (max-width: 359px) {
+    .service__spec dd {
+      hyphens: auto;
+    }
+  }
   /* Proof, in red pen. */
   .service__spec .is-reference dt {
     color: var(--color-redline);
@@ -119,10 +115,8 @@ const t = translations[Astro.props.lang].services;
       column-gap: 2rem;
       padding-block: 3.5rem;
     }
-    .service__head {
+    .service__title {
       grid-column: span 2;
-      flex-direction: column;
-      gap: 0.75rem;
     }
     .service__main {
       grid-column: span 6;

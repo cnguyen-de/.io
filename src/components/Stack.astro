@@ -1,96 +1,215 @@
 ---
-import { STACK } from "../data/stack";
-import icons from "../data/tech-icons.json";
+// The stack as an exploded drawing: one sheet per layer, each with a leader to what we build it with.
+import { LAYERS } from "../data/stack";
 import { translations, type Locale } from "../i18n";
-import SectionHead from "./SectionHead.astro";
 
 interface Props {
   lang: Locale;
 }
 
 const t = translations[Astro.props.lang].stack;
-const techIcons: Record<string, string> = icons;
-// For items without a brand mark: a small target, drawn in the same 24-unit box as the icons.
-const NEUTRAL =
-  "M12 4.5a7.5 7.5 0 1 0 0 15a7.5 7.5 0 1 0 0-15zm0 1.75a5.75 5.75 0 1 1 0 11.5a5.75 5.75 0 1 1 0-11.5zM12 9.75a2.25 2.25 0 1 0 0 4.5a2.25 2.25 0 1 0 0-4.5z";
+// The AI sheet: three columns of nodes, each linked to the same and the next node of the following column.
+// The first one skips the second link, which would run into the tip of the sheet above.
+const AT = [35, 90, 145];
+const mesh = AT.slice(1).flatMap((x, c) =>
+  AT.flatMap((y, r) => AT.slice(r, c + r ? r + 2 : 1).map((v) => `M${AT[c]} ${y}L${x} ${v}`))
+);
+/** Names of two words stay on one line. */
+const list = (items: string[]) => items.map((name) => name.replaceAll(" ", "\u00a0")).join(", ");
 ---
 
 <section id="stack" class="py-24 md:py-36">
   <div class="wrap">
-    <SectionHead heading={t.heading} body={t.body} />
+    <h2 class="display">{t.heading}</h2>
 
-    <div class="groups mt-14 md:mt-20">
-      {
-        STACK.map((g, i) => (
-          <section class="group" data-reveal style={`--i:${i}`}>
-            <h3 class="label flex justify-between">
-              {t.groups[g.id]}
-              <span>{String(g.items.length).padStart(2, "0")}</span>
-            </h3>
-            <ul>
-              {g.items.map(([slug, name]) => (
-                <li class="item">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    {slug ? <path d={techIcons[slug]} /> : <path d={NEUTRAL} fill-rule="evenodd" />}
-                  </svg>
-                  {name}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))
-      }
-    </div>
+    <ul class="layers mt-12 md:mt-16">
+      {LAYERS.map(({ id, items }, i) => (
+        <li class="layer" style={`z-index:${LAYERS.length - i}`}>
+          <svg viewBox="0 0 312 162" aria-hidden="true">
+            <g transform="matrix(.866 .45 -.866 .45 156 0)">
+              <rect class="paper" x="0.5" y="0.5" width="179" height="179" rx="5" />
+              {id === "frontend" && (
+                <>
+                  <path d="M0 26h180" />
+                  <circle cx="13" cy="13" r="3" />
+                  <circle cx="24" cy="13" r="3" />
+                  <circle cx="35" cy="13" r="3" />
+                  <rect x="16" y="42" width="148" height="44" rx="2" />
+                  <rect class="pen" x="16" y="100" width="42" height="60" rx="2" />
+                  <rect x="69" y="100" width="42" height="60" rx="2" />
+                  <rect x="122" y="100" width="42" height="60" rx="2" />
+                </>
+              )}
+              {id === "backend" && (
+                <>
+                  <path d="M32 32H148V148H32ZM90 32V148M32 90H148" />
+                  {[32, 90, 148].flatMap((y, r) =>
+                    [32, 90, 148].map((x, c) => (
+                      <rect
+                        class:list={["paper", (r + c) % 2 === 1 && "pen"]}
+                        x={x - 12}
+                        y={y - 12}
+                        width="24"
+                        height="24"
+                        rx="2"
+                      />
+                    ))
+                  )}
+                </>
+              )}
+              {id === "data" && (
+                <>
+                  <path d="M16 44H164M16 68H164M16 92H164M16 116H164M16 140H164M16 164H164M60 20V164M112 20V164" />
+                  <path class="pen" d="M16 20H164" />
+                </>
+              )}
+              {id === "ai" && (
+                <>
+                  <path d={mesh.join("")} />
+                  {AT.flatMap((x, c) =>
+                    AT.map((y) => <circle class:list={["paper", c === 1 && "pen"]} cx={x} cy={y} r="8" />)
+                  )}
+                </>
+              )}
+              {id === "cloud" && [36, 72, 108, 144].map((p) => <path d={`M${p} 0V180M0 ${p}H180`} />)}
+            </g>
+          </svg>
+          <h3 class="layer__title">{t.layers[id]}</h3>
+          <p class="layer__items">{list(items)}</p>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
 <style>
-  .groups {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.5rem 1.25rem;
+  /*
+   * One row per layer: the sheet on the left, its leader from the sheet's corner to the right edge,
+   * the title above the line and the technologies below. The sheets are taller than the rows, so
+   * they overlap into a stack.
+   */
+  .layers {
+    --sheet: clamp(6.5rem, 37vw, 23rem);
+    --sheet-height: calc(var(--sheet) * 162 / 312);
+    --lead: 0.875rem;
+    --head: 2rem;
+    --row: 5.25rem;
+    padding-top: max(0px, var(--sheet-height) / 2 - var(--head));
+    padding-bottom: max(0px, var(--sheet-height) / 2 + var(--head) - var(--row));
   }
-  .group {
-    padding-top: 0.875rem;
-    border-top: 1px solid var(--color-ink);
+  .layer {
+    position: relative;
+    min-height: var(--row);
+    padding-left: calc(var(--sheet) + var(--lead));
   }
-  .group ul {
-    margin-top: 1.25rem;
+  /* The leader: a hairline to the right edge, in pen up to the text. */
+  .layer::before,
+  .layer::after {
+    content: "";
+    position: absolute;
+    inset: var(--head) 0 auto var(--sheet);
+    height: 1px;
+    background: var(--color-line);
   }
-  .item {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding-block: 0.4375rem;
-    font-size: clamp(1.0625rem, 1.5vw, 1.375rem);
-    font-weight: 500;
-    letter-spacing: -0.025em;
-    transition:
-      color 0.25s,
-      transform 0.4s var(--ease-out-expo);
+  .layer::after {
+    right: auto;
+    width: var(--lead);
+    background: var(--color-redline);
   }
-  .item svg {
-    flex: none;
-    width: 1.125rem;
-    height: 1.125rem;
-    fill: currentColor;
-    opacity: 0.85;
+  .layer svg {
+    position: absolute;
+    top: var(--head);
+    left: 0;
+    width: var(--sheet);
+    translate: 0 -50%;
+    overflow: visible;
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 1;
+    stroke-linejoin: round;
   }
-  @media (hover: hover) {
-    .item:hover {
-      color: var(--color-redline);
-      transform: translateX(0.375rem);
-    }
+  .layer svg * {
+    vector-effect: non-scaling-stroke;
   }
+  .layer .paper {
+    fill: var(--color-surface);
+  }
+  .layer .pen {
+    stroke: var(--color-redline);
+  }
+  .layer__title {
+    height: var(--head);
+    font-size: 1.0625rem;
+    line-height: 1.625rem;
+    font-weight: 540;
+    letter-spacing: -0.02em;
+  }
+  .layer__items {
+    padding: 0.375rem 0 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--color-muted);
+    text-wrap: pretty;
+  }
+
   @media (min-width: 768px) {
-    .groups {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 3rem 2rem;
+    .layers {
+      --head: 2.5rem;
+      --lead: clamp(2rem, 6vw, 6rem);
+      --row: 7.25rem;
+    }
+    .layer__title {
+      font-size: 1.5rem;
+      line-height: 2rem;
+      letter-spacing: -0.03em;
+    }
+    .layer__items {
+      padding-top: 0.5rem;
+      font-size: clamp(1.125rem, 1.4vw, 1.25rem);
     }
   }
-  @media (min-width: 1100px) {
-    .groups {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  /* Wide screens: the stack stands in the middle, with a leader to each side. */
+  @media (min-width: 1024px) {
+    .layers {
+      --sheet: 22rem;
+      --head: 3.5rem;
+      --row: 6.5rem;
+      --side: calc(50% + var(--sheet) / 2);
+      max-width: 68rem;
+      margin-inline: auto;
+    }
+    .layer {
+      display: grid;
+      grid-template: var(--head) / 1fr var(--sheet) 1fr;
+      align-items: end;
+      padding-left: 0;
+    }
+    .layer::before {
+      inset: var(--head) var(--side) auto 0;
+      background: var(--color-redline);
+    }
+    .layer::after {
+      inset: var(--head) 0 auto var(--side);
+      width: auto;
+    }
+    .layer svg {
+      left: 50%;
+      translate: -50% -50%;
+    }
+    .layer__title {
+      height: auto;
+      padding-bottom: 0.625rem;
+      font-size: 1.75rem;
+      line-height: 1;
+    }
+    .layer__items {
+      grid-column: 3;
+      padding: 0 0 0.625rem;
+      font-size: 1rem;
+      line-height: 1.3;
+      color: var(--color-ink);
+      text-align: right;
     }
   }
 </style>

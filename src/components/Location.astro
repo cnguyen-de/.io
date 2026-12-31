@@ -13,9 +13,8 @@ const t = translations[Astro.props.lang].location;
 
 // City-level facts only; the postal address lives on the imprint.
 const facts = [
-  [t.facts.base, t.facts.baseValue],
   [t.facts.region, t.facts.regionValue],
-  [t.facts.languages, "Deutsch · English"]
+  [t.facts.languages, t.facts.languagesValue]
 ];
 
 // Riedbergplatz, the company's home, is pinned on the sheet: the plan reaches north to include it.
@@ -43,7 +42,7 @@ const grid =
     <SectionHead heading={t.heading} />
 
     <div class="mt-14 grid gap-x-8 gap-y-12 md:mt-20 lg:grid-cols-12">
-      <div class="lg:col-span-5" data-reveal>
+      <div class="lg:col-span-5">
         <p class="lede">{t.body}</p>
         <dl class="facts mt-10">
           {
@@ -57,7 +56,7 @@ const grid =
         </dl>
       </div>
 
-      <figure class="lg:col-span-6 lg:col-start-7" data-reveal style="--i:1">
+      <figure class="lg:col-span-6 lg:col-start-7">
         <!-- Where the city model can run, it takes over the sheet (src/three) and the drawing stays hidden. -->
         <div class="plan" data-stage="plan">
           <div class="plan__model" data-stage-canvas></div>
@@ -164,44 +163,18 @@ const grid =
     stroke-width: 1;
   }
 
-  /* Riedberg: the company's pin, with a slow ring around it. */
+  /* Riedberg: the company's pin. */
   .pin {
     position: absolute;
   }
-  .pin i,
-  .pin i::after {
+  .pin i {
     position: absolute;
     width: 0.75rem;
     height: 0.75rem;
     border-radius: 50%;
     translate: -50% -50%;
-  }
-  .pin i {
     background: var(--color-redline);
     box-shadow: 0 0 0 3px var(--color-surface);
-  }
-  .pin i::after {
-    content: "";
-    top: 50%;
-    left: 50%;
-    border: 1px solid var(--color-redline);
-    animation: pin-ring 2.4s var(--ease-out-expo) infinite;
-  }
-  @keyframes pin-ring {
-    from {
-      scale: 1;
-      opacity: 1;
-    }
-    to {
-      scale: 3.2;
-      opacity: 0;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .pin i::after {
-      animation: none;
-      scale: 2;
-    }
   }
   .pin__label {
     position: absolute;

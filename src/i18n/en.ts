@@ -2,7 +2,7 @@ export const en = {
   meta: {
     title: "Software Company in Frankfurt am Main - May Solutions",
     description:
-      "Software development and IT consulting in Frankfurt am Main. May Solutions builds custom web platforms and AI for Rhein-Main and Europe."
+      "Software development and IT consulting in Frankfurt am Main. May Solutions builds custom web platforms and AI for Rhein-Main, Europe and worldwide."
   },
   nav: {
     skip: "Skip to content",
@@ -19,20 +19,19 @@ export const en = {
     switchLabel: "Zur deutschen Version wechseln"
   },
   hero: {
-    eyebrow: "Software engineering & IT consulting",
     // Headline: two lines; the last word carries the dimension line.
     headline: ["Software,", "built to"],
     headlineAccent: "scale.",
     tagline: ["Excellence", "Expertise", "Efficiency"],
-    // One sentence in two parts; the second is emphasised.
-    descriptor: "Custom software that scales to",
-    descriptorStrong: "hundreds of millions of users.",
+    // Two sentences; the second is emphasised.
+    descriptor: "Custom software and IT consulting from Frankfurt am Main.",
+    descriptorStrong: "Built for hundreds of millions of users.",
     cta: "Schedule a free intro call",
     secondary: "Our services",
-    figure: "Fig. 1 · Frankfurt am Main · view from the south · true to scale",
+    figure: "Fig. 1: Frankfurt am Main, view from the south, true to scale",
     figureAlt: "Line drawing of the Frankfurt skyline seen from the south, drawn to scale.",
     // The same city as a 3D model, where the browser can draw it.
-    model: "Fig. 1 · Frankfurt am Main · axonometric · true to scale",
+    model: "Fig. 1: Frankfurt am Main, axonometric, true to scale",
     modelAlt: "Three-dimensional line drawing of Frankfurt's high-rises along the river Main, true to scale.",
     hint: "Drag to turn the model"
   },
@@ -41,7 +40,7 @@ export const en = {
     heading: "Trusted by",
     visit: "Visit website",
     sectors: {
-      sokaBau: "Social fund · Insurance",
+      sokaBau: "Social fund, Insurance",
       mercedesBenzIo: "Automotive",
       lbbw: "Banking & finance",
       gitlab: "DevOps platform",
@@ -67,9 +66,9 @@ export const en = {
         body: "We design and build web applications and online shops end to end, from interface, API and database to the pipeline that ships them. Built to be run, not just launched.",
         reference: "Frontend lead for the Mercedes‑Benz online shop",
         rows: [
-          ["Interfaces", "Vue · React · Angular · Next.js"],
-          ["APIs & services", "Node.js · Spring Boot · Python"],
-          ["Delivery", "Docker · Kubernetes · Helm"]
+          ["Interfaces", "Vue, React, Angular, Next.js"],
+          ["APIs & services", "Node.js, Spring Boot, Python"],
+          ["Delivery", "Docker, Kubernetes, Helm"]
         ]
       },
       {
@@ -87,12 +86,12 @@ export const en = {
         title: "AI, vision & speech",
         claim: "Models that leave the notebook and reach production.",
         body: "We build machine-learning, computer-vision and speech features, from object classification to speech-to-text, text-to-speech and retrieval-augmented generation (RAG), and wire them into the product around them.",
-        reference: "State-of-the-art AI for thinkcell",
+        reference: "AI for thinkcell",
         rows: [
-          ["Models", "TensorFlow · PyTorch"],
-          ["Vision", "OpenCV · object classification"],
-          ["Speech", "Speech-to-text · text-to-speech"],
-          ["Language", "RAG · LLM integration"],
+          ["Models", "TensorFlow, PyTorch"],
+          ["Vision", "OpenCV, object classification"],
+          ["Speech", "Speech-to-text, text-to-speech"],
+          ["Language", "RAG, LLM integration"],
           ["Video pipelines", "FFmpeg"]
         ]
       },
@@ -112,29 +111,25 @@ export const en = {
   stack: {
     eyebrow: "Technologies",
     heading: "Technologies we build with",
-    body: "We work with a broad range of modern technologies and pick the right tool for each requirement, for reliable, maintainable software that supports your business objectives.",
-    groups: {
+    layers: {
       frontend: "Frontend",
       backend: "Backend",
       data: "Data",
-      cloud: "Cloud",
-      devops: "DevOps",
-      genai: "Generative AI",
-      ml: "ML & media"
+      ai: "AI",
+      cloud: "Cloud"
     }
   },
   location: {
     eyebrow: "Headquarters",
-    heading: "Centrally located in Frankfurt, Europe",
-    body: "Our headquarters are strategically situated in Frankfurt, a central hub of business and culture in Europe, ensuring easy access and connectivity for our clients and partners.",
+    heading: "Based in Frankfurt am Main",
+    body: "We work with companies in the Rhein-Main area, with mid-sized firms across Germany and with international partners.",
     facts: {
-      base: "Based in",
-      baseValue: "Frankfurt am Main, Germany",
       region: "Serving",
-      regionValue: "Germany · Europe",
-      languages: "Languages"
+      regionValue: "Global",
+      languages: "Languages",
+      languagesValue: "German and English"
     },
-    figure: "Fig. 2 · Frankfurt am Main · from the river Main to Riedberg · site plan",
+    figure: "Fig. 2: Frankfurt am Main, from the river Main to Riedberg, site plan",
     figureAlt: "Site plan of Frankfurt from the river Main north to Riedberg, with the high-rises of the city centre and May Solutions marked in Riedberg.",
     plan: {
       north: "N",
@@ -146,10 +141,9 @@ export const en = {
   contact: {
     eyebrow: "Contact",
     heading: "Ready for your next project?",
-    body: "Get in touch. We look forward to hearing from you.",
     copy: "Copy email address",
     copied: "Copied",
-    figure: "Fig. 3 · Frankfurt am Main · view from the south · by night",
+    figure: "Fig. 3: Frankfurt am Main, view from the south, by night",
     figureAlt: "The Frankfurt skyline at night, seen from the south, drawn to scale."
   },
   footer: {

@@ -46,7 +46,7 @@ const names: Record<string, string> = lang === "en" ? { EZB: "ECB" } : {};
       <div class="stage__caption wrap">
         <span class="label whitespace-nowrap">
           {/* Small screens only get the figure's name. */}
-          {h.model.split(" · ")[0]}<span class="max-lg:hidden"> · {h.model.split(" · ").slice(1).join(" · ")}</span>
+          {h.model.split(": ")[0]}<span class="max-lg:hidden">: {h.model.split(": ")[1]}</span>
         </span>
         <span class="stage__hint label"><span aria-hidden="true">↔&ensp;</span>{h.hint}</span>
         <span class="stage__scale label" aria-hidden="true">
@@ -69,15 +69,8 @@ const names: Record<string, string> = lang === "en" ? { EZB: "ECB" } : {};
   </div>
 
   <div class="hero__content">
-    <div class="hero__grid" aria-hidden="true"></div>
-
     <div class="hero__text wrap relative pt-10 pb-12 md:pt-12 md:pb-10">
-      <p class="label intro" style="--i:0">
-        <b>●</b>&ensp;{h.eyebrow}
-        <span class="max-sm:hidden">· Frankfurt am Main</span>
-      </p>
-
-      <h1 class="headline mt-6">
+      <h1 class="headline">
         <span class="headline__line"><span class="intro" style="--i:1">{h.headline[0]}</span></span>
         <span class="headline__line">
           <span class="intro" style="--i:2">
@@ -99,10 +92,7 @@ const names: Record<string, string> = lang === "en" ? { EZB: "ECB" } : {};
           </p>
           <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
             <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" class="btn max-[379px]:px-4 max-[379px]:text-sm">{h.cta}<Arrow dir="out" /></a>
-            <a href="#services" class="group inline-flex items-center gap-2 text-[0.9375rem] font-medium">
-              <span class="link">{h.secondary}</span>
-              <Arrow dir="down" class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
-            </a>
+            <a href="#services" class="link text-[0.9375rem] font-medium">{h.secondary}</a>
           </div>
         </div>
 
@@ -146,7 +136,7 @@ const names: Record<string, string> = lang === "en" ? { EZB: "ECB" } : {};
    * With the model: the stage fills the screen below the header and stays pinned there while the
    * text and a stretch of empty "runway" scroll over it. Its pin area reaches one screen past the
    * hero, so the next sections slide over the drawing like a new sheet (see Home.astro). The
-   * static drawing and the paper grid step aside.
+   * static drawing steps aside.
    */
   :global(.gl) .hero__pin {
     position: absolute;
@@ -169,7 +159,7 @@ const names: Record<string, string> = lang === "en" ? { EZB: "ECB" } : {};
   :global(.gl) .hero__content :is(a, p, ol, .headline__line > span) {
     pointer-events: auto;
   }
-  :global(.gl) :is(.hero__fallback, .hero__grid) {
+  :global(.gl) .hero__fallback {
     display: none;
   }
   :global(.gl) .hero__runway {
@@ -341,21 +331,6 @@ const names: Record<string, string> = lang === "en" ? { EZB: "ECB" } : {};
     :global(.gl) .tagline {
       display: none;
     }
-  }
-
-  /* Drawing-sheet grid, fading out towards the skyline. */
-  .hero__grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(var(--color-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
-    background-size: 4.5rem 4.5rem;
-    background-position: center top;
-    opacity: 0.55;
-    mask-image: radial-gradient(120% 75% at 70% 0%, #000 0%, transparent 72%);
-    -webkit-mask-image: radial-gradient(120% 75% at 70% 0%, #000 0%, transparent 72%);
-    pointer-events: none;
   }
 
   .headline {

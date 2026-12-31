@@ -1,75 +1,27 @@
 /**
- * The technology stack, grouped by what it is used for. Group titles live in the i18n files
- * (`stack.groups`); icons come from tech-icons.json — see scripts/fetch-tech-icons.mjs.
- *
- * A `null` slug means Simple Icons has no brand mark for it: the list shows a neutral mark instead.
+ * The technology stack. The page draws it as five layers (Stack.astro) and names only the main
+ * technologies of each; layer titles live in the i18n files (`stack.layers`). The full list goes
+ * into the structured data (src/lib/seo.ts). Keep public/llms.txt in step with it.
  */
-export type StackGroup = "frontend" | "backend" | "data" | "cloud" | "devops" | "genai" | "ml";
+export type StackLayer = "frontend" | "backend" | "data" | "ai" | "cloud";
 
-export const STACK: { id: StackGroup; items: [slug: string | null, name: string][] }[] = [
-  {
-    id: "frontend",
-    items: [
-      ["typescript", "TypeScript"],
-      ["vuedotjs", "Vue"],
-      ["react", "React"],
-      ["angular", "Angular"],
-      ["nextdotjs", "Next.js"],
-    ],
-  },
-  {
-    id: "backend",
-    items: [
-      ["nodedotjs", "Node.js"],
-      ["python", "Python"],
-      ["springboot", "Spring Boot"],
-      ["flask", "Flask"],
-    ],
-  },
-  {
-    id: "data",
-    items: [
-      ["postgresql", "PostgreSQL"],
-      ["mongodb", "MongoDB"],
-      ["mysql", "MySQL"],
-    ],
-  },
-  {
-    id: "cloud",
-    items: [
-      ["googlecloud", "Google Cloud"],
-      [null, "AWS"],
-      ["firebase", "Firebase"],
-      ["supabase", "Supabase"],
-    ],
-  },
-  {
-    id: "devops",
-    items: [
-      ["docker", "Docker"],
-      ["kubernetes", "Kubernetes"],
-      ["helm", "Helm"],
-      ["argo", "Argo CD"],
-      ["harbor", "Harbor"],
-      ["grafana", "Grafana"],
-    ],
-  },
-  {
-    id: "genai",
-    items: [
-      ["anthropic", "Anthropic"],
-      ["openai", "OpenAI"],
-      [null, "Vertex AI"],
-      [null, "Langfuse"],
-    ],
-  },
-  {
-    id: "ml",
-    items: [
-      ["tensorflow", "TensorFlow"],
-      ["pytorch", "PyTorch"],
-      ["opencv", "OpenCV"],
-      ["ffmpeg", "FFmpeg"],
-    ],
-  },
+/** From the top sheet of the drawing to the bottom one. */
+export const LAYERS: { id: StackLayer; items: string[] }[] = [
+  { id: "frontend", items: ["TypeScript", "Vue", "Nuxt", "React", "Angular"] },
+  { id: "backend", items: ["Node.js", "Python", "Spring Boot"] },
+  { id: "data", items: ["PostgreSQL", "MongoDB", "Redis/Valkey"] },
+  { id: "ai", items: ["Anthropic", "OpenAI", "Vertex AI", "PyTorch"] },
+  { id: "cloud", items: ["Azure", "Google Cloud", "AWS", "Kubernetes", "Terraform"] }
+];
+
+/** Everything we work with. */
+export const TECHNOLOGIES = [
+  "TypeScript", "Vue", "Nuxt", "React", "Next.js", "Angular", "Astro", "Tailwind CSS", "Three.js",
+  "Node.js", "Python", "Spring Boot", "Flask",
+  "PostgreSQL", "MongoDB", "MySQL", "Redis/Valkey",
+  "Google Cloud", "AWS", "Azure", "Cloudflare", "Firebase", "Supabase",
+  "Docker", "Kubernetes", "Helm", "Argo CD", "Terraform", "GitHub Actions",
+  "Playwright", "Datadog", "Grafana",
+  "Anthropic", "OpenAI", "Vertex AI", "Langfuse",
+  "TensorFlow", "PyTorch", "OpenCV", "FFmpeg"
 ];
