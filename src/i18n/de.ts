@@ -49,7 +49,17 @@ export const de: Translations = {
   work: {
     eyebrow: "Projekte",
     heading: "Ausgewählte Projekte",
-    visit: "Website besuchen"
+    visit: "Website besuchen",
+    details: "Details anzeigen",
+    customer: "Kunde",
+    ownProduct: "May Solutions (eigenes Produkt)",
+    about: "Projekt",
+    readMore: "Mehr lesen",
+    readLess: "Weniger anzeigen",
+    screenshots: "Screenshots",
+    previous: "Vorheriger Screenshot",
+    next: "Nächster Screenshot",
+    close: "Schließen"
   },
   services: {
     eyebrow: "Leistungen",
@@ -127,7 +137,8 @@ export const de: Translations = {
       languagesValue: "Deutsch und Englisch"
     },
     figure: "Abb. 2: Frankfurt am Main, vom Main bis Riedberg, Lageplan",
-    figureAlt: "Lageplan von Frankfurt vom Main nach Norden bis Riedberg, mit den Hochhäusern der Innenstadt und dem Standort von May Solutions in Riedberg.",
+    figureAlt:
+      "Lageplan von Frankfurt vom Main nach Norden bis Riedberg, mit den Hochhäusern der Innenstadt und dem Standort von May Solutions in Riedberg.",
     plan: {
       north: "N",
       river: "Main",

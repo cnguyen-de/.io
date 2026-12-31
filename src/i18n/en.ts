@@ -51,7 +51,17 @@ export const en = {
   work: {
     eyebrow: "Work",
     heading: "Selected work",
-    visit: "Visit website"
+    visit: "Visit website",
+    details: "Show details",
+    customer: "Customer",
+    ownProduct: "May Solutions (own product)",
+    about: "Project",
+    readMore: "Read more",
+    readLess: "Show less",
+    screenshots: "Screenshots",
+    previous: "Previous screenshot",
+    next: "Next screenshot",
+    close: "Close"
   },
   services: {
     eyebrow: "Services",
@@ -130,7 +140,8 @@ export const en = {
       languagesValue: "German and English"
     },
     figure: "Fig. 2: Frankfurt am Main, from the river Main to Riedberg, site plan",
-    figureAlt: "Site plan of Frankfurt from the river Main north to Riedberg, with the high-rises of the city centre and May Solutions marked in Riedberg.",
+    figureAlt:
+      "Site plan of Frankfurt from the river Main north to Riedberg, with the high-rises of the city centre and May Solutions marked in Riedberg.",
     plan: {
       north: "N",
       river: "Main",
